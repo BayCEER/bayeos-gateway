@@ -161,7 +161,7 @@ private String unitAbbrevation(unit_id){if(unit_id==null){return null}
                             observation_out o join channel c on o.channel_id=c.id
                             where c.db_series_id is not null order by o.id asc limit ${expBulkSize};""")
                 if(rows.isEmpty()){break}
-                def batch=cli.timeseries().writeBatch().chunkSize(expBulkSize)
+                def batch=cli.timeseries().writeBatch().chunkSize(expBulkSize).ignoreInvalidTimestamps(true)
                 def validPoints=0
                 def skipped=0
                 rows.groupBy{it.db_series_id}.each{series_id,seriesRows->
